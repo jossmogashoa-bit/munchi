@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Munchie Dessert Lab – Menu</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-logo">🍪 Munchie Dessert Lab</div>
+  <ul class="nav-links">
+    <li><a href="#">Home</a></li>
+    <li><a href="#menuContainer">Menu</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#" onclick="openCart()">Cart 🛒 <span id="cartCount">0</span></a></li>
+    <li><a href="#" onclick="openPaymentPopup()">Checkout 💳</a></li>
+  </ul>
+</nav>
+
+<header>
+  <h1>Munchie Dessert Lab</h1>
+  <p>Fresh • Sweet • Happiness</p>
+</header>
+
+<!-- MAIN MENU (JS will populate) -->
+<section class="gallery" id="menuContainer"></section>
+
+<!-- PRODUCT POPUP -->
+<div id="popup" class="popup hidden" aria-hidden="true">
+  <div class="popup-box">
+    <img id="popupImg" src="" alt="product image" />
+    <h2 id="popupName"></h2>
+    <p id="popupDesc"></p>
+    <button id="addBtn">Add to Cart</button>
+    <button class="close-btn" id="popupCloseBtn">Close</button>
+  </div>
+</div>
+
+<!-- CART PANEL -->
+<div id="cartPanel" class="cart-panel hidden" aria-hidden="true">
+  <h2>Your Cart</h2>
+  <div id="cartItems"></div>
+  <h3 id="cartTotal">Total: R0</h3>
+  <button class="checkout-btn" onclick="openPaymentPopup()">Checkout</button>
+  <button class="close-cart" id="cartCloseBtn">Close</button>
+</div>
+
+<!-- PAYMENT POPUP -->
+<!-- PAYMENT POPUP -->
+<div id="paymentPopup" class="popup hidden">
+    <div class="popup-box payment-box">
+
+        <h2>Complete Your Payment</h2>
+
+        <!-- ORDER SUMMARY -->
+        <div class="order-summary">
+            <h3>🧾 Order Summary</h3>
+            <div id="orderSummaryItems"></div>
+            <p id="orderSummaryTotal"></p>
+        </div>
+
+        <!-- WHATSAPP PAYMENT -->
+        <button class="pay-option whatsapp-pay" onclick="checkout()">
+            💬 Pay via WhatsApp
+        </button>
+
+        <!-- EFT PAYMENT -->
+        <div class="eft-box">
+            <h3>🏦 EFT Payment (Capitec)</h3>
+            <p>Use this account number:</p>
+
+            <div class="account-line">
+                <span id="accountNumber">1355288620</span>
+                <button class="copy-btn" onclick="copyAccount()">Copy</button>
+            </div>
+
+            <button class="pay-option" onclick="payCapitec()">
+                🔗 Open Capitec Online Banking
+            </button>
+
+            <!-- QR CODE -->
+            <div class="qr-box">
+                <p>Scan this QR Code:</p>
+                <img id="qrCode" src="" alt="Capitec QR" />
+            </div>
+        </div>
+
+        <h3>📱 Banking App</h3>
+        <button class="bank-btn" onclick="payBank('capitec')">Capitec</button>
+        <button class="bank-btn" onclick="payBank('fnb')">FNB</button>
+        <button class="bank-btn" onclick="payBank('absa')">ABSA</button>
+        <button class="bank-btn" onclick="payBank('nedbank')">Nedbank</button>
+        <button class="bank-btn" onclick="payBank('standard')">Standard Bank</button>
+
+        <button class="close-btn" onclick="closePaymentPopup()">Close</button>
+    </div>
+</div>
+
+<!-- PAYMENT SUCCESS -->
+<div id="paymentSuccess" class="popup hidden">
+    <div class="popup-box success-box">
+        <h2>🎉 Payment Complete!</h2>
+        <p>Thank you for ordering from <strong>Munchie Dessert Lab</strong>!</p>
+        <p>We’ll confirm your order shortly.</p>
+
+        <button class="close-btn" onclick="closeSuccess()">Done</button>
+    </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about" class="info-section">
+  <h2>About Us</h2>
+  <p>
+    Welcome to <strong>Munchie Dessert Lab</strong> — where happiness is baked fresh daily.
+    We craft small-batch cookies, muffins, cake pops, donuts and brownies using quality ingredients
+    and a whole lot of love. Whether you're celebrating or simply craving something sweet,
+    we make treats that put a smile on faces.
+  </p>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="info-section">
+  <h2>Contact Us</h2>
+  <p><strong>WhatsApp / Phone:</strong> 060 909 5845</p>
+  <p><strong>Email:</strong> munchiedessertlab@gmail.com</p>
+  <p><strong>Capitec (EFT):</strong> 1355288620</p>
+  <a class="whatsapp-contact" href="https://wa.me/27609095845" target="_blank" rel="noopener">💬 Message Us on WhatsApp</a>
+</section>
+
+<footer>
+  <p>© 2025 Munchie Dessert Lab</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
